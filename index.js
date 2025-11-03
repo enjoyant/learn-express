@@ -22,8 +22,39 @@ app.get("/", (req, res)=>{
 
 //GET - 모든 데이터 조회
 app.get("/users", (req, res)=>{
-    //모든 사용자 데이터 조회
     res.json({ data: users })
+})
+
+//GET - 특정 데이터만 조회
+app.get("/users/:id", (req, res)=>{
+    const id = req.params.id  //전달값은 문자열로 가져오게됨
+    const findItem = users.find((item)=>item.id === Number(id)) //객체 or undefinded 반환
+
+    if(findItem)
+    {
+        res.json({data: findItem})
+    } else{
+        res.json({message: "사용자를 찾을수 없습니다"})
+    } 
+})
+
+//POST - 데이터 추가
+// requestData = {
+//     name: "",
+//     mbti: ""
+// }
+
+app.post("/users",(req, res)=>{
+    const userInfo = req.body;
+    console.log(`name: ${userInfo.name}, mbti: ${userInfo.mbti}`);
+
+    const newUser = {
+        id: users.length + 1,
+        name: userInfo.name,
+        mbti: userInfo.mbti
+    }
+
+    res.status(200).json({ data: [ ...users, newUser ] })
 })
 
 //서버 실행
