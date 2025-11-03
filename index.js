@@ -17,7 +17,7 @@ dotenv.config();
 
 //CRUD
 app.get("/", (req, res) => {
-  res.json({ message: "후츠릿 짱!!" });
+  res.json({ message: "지구정복 김도훈 최고!!" });
 });
 
 //GET - 모든 데이터 조회
