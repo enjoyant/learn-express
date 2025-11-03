@@ -57,6 +57,6 @@ app.post("/users", (req, res) => {
 });
 
 //서버 실행
-app.listen(8080, () => {
-  console.log("Server Running!", process.env.PORT);
+app.listen(8090, () => {
+  console.log("Server Running!~~~Dohun", process.env.PORT);
 });
